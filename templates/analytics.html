@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scheme Analytics | SmartGov AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}">
+</head>
+<body>
+<div class="container">
+    <header class="header">
+        <h1>📊 Scheme Feedback Analytics</h1>
+        <a class="back-link" href="{{ url_for('index') }}">← Back to main</a>
+    </header>
+
+    <main class="table-card">
+        {% if stats %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Scheme</th>
+                    <th>Feedback Count</th>
+                    <th>Average Rating</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for name, count, rating in stats %}
+                <tr>
+                    <td>{{ name }}</td>
+                    <td>{{ count }}</td>
+                    <td>{{ rating if rating is not none else 'No ratings' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="empty-state">No scheme requests recorded yet.</p>
+        {% endif %}
+    </main>
+</div>
+</body>
+</html>

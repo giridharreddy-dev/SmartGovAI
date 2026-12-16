@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartGov AI | స్మార్ట్‌గవ్ AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container">
+    <header class="hero">
+        <div class="hero-top">
+            <h1>🏥 SmartGov AI</h1>
+            <a class="nav-link" href="{{ url_for('analytics') }}">📊 Analytics</a>
+        </div>
+        <p>✨ AI-powered simplification of government schemes — <strong>తెలుగులో వినండి &amp; చదవండి</strong><br>
+        Upload a PDF or pick a scheme → Get simple English + Telugu + voice output</p>
+    </header>
+
+    <section class="card-panel">
+        <div class="input-group">
+            <div class="field-grow">
+                <label for="schemeSelect">📋 Choose a scheme (pre-loaded)</label>
+                <select id="schemeSelect">
+                    <option value="">-- Select a scheme --</option>
+                    {% for scheme in schemes %}
+                    <option value="{{ scheme }}">{{ scheme }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="button" id="dropdownBtn">🔍 Explain &amp; Listen</button>
+        </div>
+        <div class="or-divider"><span>───── OR ─────</span></div>
+        <div class="input-group">
+            <div class="field-grow">
+                <label for="pdfUpload">📄 Upload any government scheme PDF (English/Hindi, typed or scanned)</label>
+                <input type="file" id="pdfUpload" accept="application/pdf">
+            </div>
+            <button type="button" id="uploadBtn">📎 Upload &amp; Simplify</button>
+        </div>
+        <p class="helper-note">✅ Text extraction + optional OCR for scanned PDFs (max 10MB).</p>
+    </section>
+
+    <main id="resultArea" class="result-section">
+        <div class="loader">💡 Select a scheme or upload a PDF to begin</div>
+    </main>
+
+    <footer>⚡ Powered by Gemini AI • Telugu speech generated live</footer>
+</div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>
